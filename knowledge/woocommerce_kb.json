@@ -1,0 +1,497 @@
+[
+  {
+    "id": "pay-001",
+    "category": "Payment Gateway",
+    "subcategory": "Stripe",
+    "title": "Stripe checkout error or payment failure",
+    "severity": "critical",
+    "common_symptoms": [
+      "customers get an error at checkout when paying with card",
+      "Stripe payments not going through",
+      "checkout page shows 'unable to process payment'",
+      "credit card field not loading at checkout",
+      "Stripe says 'invalid API key'",
+      "payment fails but order still created"
+    ],
+    "diagnostic_steps": [
+      "1. Confirm Stripe plugin is updated to the latest version (WooCommerce > Plugins).",
+      "2. Check API keys: WooCommerce > Settings > Payments > Stripe — verify both publishable and secret keys are correct and match the mode (test vs live).",
+      "3. Verify SSL certificate is active and valid (Stripe requires HTTPS).",
+      "4. Check Stripe webhook configuration: Dashboard > Developers > Webhooks — the endpoint URL should be https://yoursite.com/?wc-api=wc_stripe.",
+      "5. Check the WooCommerce > Status > Logs for Stripe-specific error messages.",
+      "6. Test with Stripe test card 4242 4242 4242 4242 in test mode to isolate whether the issue is mode-specific.",
+      "7. Check for JavaScript conflicts: open browser console (F12) and look for JS errors on the checkout page.",
+      "8. Temporarily switch to a default theme (Storefront or Twenty Twenty-Four) to rule out theme conflicts."
+    ],
+    "common_solutions": [
+      "Regenerate API keys in Stripe Dashboard and re-enter them in WooCommerce settings.",
+      "Install or renew the SSL certificate — Stripe will reject any payment attempt over plain HTTP.",
+      "Clear site cache and CDN cache after making Stripe configuration changes.",
+      "Disable conflicting plugins one by one (especially other payment or checkout optimization plugins).",
+      "Ensure the Stripe webhook signing secret matches what's in WooCommerce settings."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/stripe/",
+      "https://woocommerce.com/document/ssl-and-https/",
+      "https://woocommerce.com/document/stripe/setup-and-configuration/"
+    ]
+  },
+  {
+    "id": "pay-002",
+    "category": "Payment Gateway",
+    "subcategory": "PayPal",
+    "title": "PayPal payment not completing or IPN issues",
+    "severity": "critical",
+    "common_symptoms": [
+      "PayPal payment shows pending but order stays on-hold",
+      "customer paid via PayPal but order not marked as paid",
+      "IPN messages not being received",
+      "PayPal redirects back to site but order status is wrong",
+      "duplicate PayPal orders"
+    ],
+    "diagnostic_steps": [
+      "1. Check PayPal IPN history: PayPal Dashboard > Account Settings > Notifications > IPN History — look for failed deliveries.",
+      "2. Verify IPN notification URL is set correctly to https://yoursite.com/?wc-api=WC_Gateway_Paypal.",
+      "3. Check WooCommerce > Status > Logs for PayPal entries.",
+      "4. Confirm PayPal email in WooCommerce > Settings > Payments > PayPal matches the actual PayPal account email exactly.",
+      "5. Test with PayPal sandbox to isolate live environment issues.",
+      "6. Check if the hosting provider or firewall is blocking PayPal IPN callbacks."
+    ],
+    "common_solutions": [
+      "Re-enter the IPN notification URL in PayPal account settings.",
+      "Whitelist PayPal IP addresses in the server firewall.",
+      "Switch from PayPal Standard to PayPal Payments (the newer integration) for more reliable order status updates.",
+      "If using PayPal Payments plugin, disconnect and reconnect the PayPal account."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/paypal-payments/",
+      "https://woocommerce.com/document/paypal-standard/"
+    ]
+  },
+  {
+    "id": "chk-001",
+    "category": "Checkout",
+    "subcategory": "Checkout Page",
+    "title": "Checkout page not loading or broken layout",
+    "severity": "critical",
+    "common_symptoms": [
+      "checkout page is blank or shows a white screen",
+      "checkout fields are missing",
+      "checkout page shows 'page not found'",
+      "place order button not working",
+      "checkout layout is broken or overlapping",
+      "cannot proceed past checkout"
+    ],
+    "diagnostic_steps": [
+      "1. Verify checkout page is assigned: WooCommerce > Settings > Advanced > Page Setup — confirm Checkout page is set.",
+      "2. Check if the checkout page contains the [woocommerce_checkout] shortcode (for classic checkout) or the Checkout block.",
+      "3. Flush permalinks: Settings > Permalinks > Save Changes (don't change anything, just save).",
+      "4. Test in an incognito window to rule out browser cache or extension issues.",
+      "5. Switch to Storefront theme temporarily to rule out theme conflicts.",
+      "6. Check WooCommerce > Status for any critical errors or database issues.",
+      "7. Increase PHP memory limit if the server is running out of resources."
+    ],
+    "common_solutions": [
+      "Reassign the checkout page under WooCommerce > Settings > Advanced.",
+      "Create a new checkout page with the Checkout block if the old page was corrupted.",
+      "Flush permalinks by re-saving permalink settings.",
+      "Disable recently added plugins to identify conflicts — especially checkout customizer, field editor, or page builder plugins."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/woocommerce-pages/",
+      "https://woocommerce.com/document/cart-checkout-blocks-status/"
+    ]
+  },
+  {
+    "id": "chk-002",
+    "category": "Checkout",
+    "subcategory": "Coupon / Discount",
+    "title": "Coupon code not applying or showing error",
+    "severity": "medium",
+    "common_symptoms": [
+      "coupon code says it's invalid",
+      "discount not showing at checkout",
+      "coupon applied but total didn't change",
+      "coupon says 'this coupon has expired'",
+      "coupon not working for specific products"
+    ],
+    "diagnostic_steps": [
+      "1. Check coupon settings: Marketing > Coupons > [coupon] — verify expiry date, usage limits, and minimum spend.",
+      "2. Check Usage Restriction tab: verify product/category restrictions, email restrictions, and excluded items.",
+      "3. Confirm 'Enable the use of coupon codes' is checked under WooCommerce > Settings > General.",
+      "4. Check if the cart items meet the coupon's minimum or maximum spend requirements.",
+      "5. Verify the coupon hasn't reached its usage limit per user or total usage limit."
+    ],
+    "common_solutions": [
+      "Update the coupon expiry date if it has passed.",
+      "Remove product or category restrictions if the coupon should apply broadly.",
+      "Reset the usage count if testing has consumed the limit.",
+      "Ensure the coupon type (percentage, fixed cart, fixed product) matches the intended discount."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/coupon-management/"
+    ]
+  },
+  {
+    "id": "shp-001",
+    "category": "Shipping",
+    "subcategory": "Shipping Zones & Rates",
+    "title": "Shipping options not showing at checkout or wrong rates",
+    "severity": "high",
+    "common_symptoms": [
+      "no shipping methods available at checkout",
+      "shipping cost is wrong",
+      "free shipping not showing up",
+      "shipping shows for wrong country",
+      "customer says shipping is too expensive",
+      "'no shipping options were found' error at checkout"
+    ],
+    "diagnostic_steps": [
+      "1. Check shipping zones: WooCommerce > Settings > Shipping — verify zones are configured for the customer's region.",
+      "2. Confirm shipping methods are added to each zone (Flat Rate, Free Shipping, Local Pickup, etc.).",
+      "3. For free shipping: check the coupon or minimum order requirement attached to the free shipping method.",
+      "4. Verify product dimensions and weight are set — some calculated shipping methods require these.",
+      "5. Check if the product is marked as 'Virtual' (virtual products skip shipping).",
+      "6. Confirm the store's base country/region is set correctly: WooCommerce > Settings > General.",
+      "7. Test with a default shipping zone to rule out zone-matching issues."
+    ],
+    "common_solutions": [
+      "Add a 'Rest of the World' zone with a fallback shipping method to catch unmatched regions.",
+      "Set product weight and dimensions if using calculated shipping rates.",
+      "Verify free shipping conditions (minimum amount, coupon requirement) match what's displayed to customers.",
+      "Ensure shipping classes are assigned correctly to products if using class-based rates."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/setting-up-shipping-zones/",
+      "https://woocommerce.com/document/free-shipping/",
+      "https://woocommerce.com/document/flat-rate-shipping/"
+    ]
+  },
+  {
+    "id": "eml-001",
+    "category": "Email Notifications",
+    "subcategory": "Order Emails",
+    "title": "WooCommerce order emails not being sent or received",
+    "severity": "high",
+    "common_symptoms": [
+      "customer didn't receive order confirmation email",
+      "I'm not getting new order notifications",
+      "emails going to spam",
+      "order status changed but no email was sent",
+      "WooCommerce emails stopped working after update"
+    ],
+    "diagnostic_steps": [
+      "1. Check email settings: WooCommerce > Settings > Emails — verify each email type is enabled and the recipient address is correct.",
+      "2. Send a test email: WooCommerce > Status > send a test email to check if the server can send mail at all.",
+      "3. Check WooCommerce > Status > Logs for email-related errors.",
+      "4. Verify the 'From' address and name under WooCommerce > Settings > Emails don't trigger spam filters.",
+      "5. Check if the hosting provider has email sending limits or if PHP mail() is disabled.",
+      "6. Test by placing a manual test order to see if the email triggers."
+    ],
+    "common_solutions": [
+      "Install an SMTP plugin (WP Mail SMTP, Post SMTP) to send emails through a proper mail service instead of PHP mail().",
+      "Use a transactional email service: SendGrid, Mailgun, or Amazon SES for reliable delivery.",
+      "Add SPF, DKIM, and DMARC records to the domain DNS to reduce spam filtering.",
+      "Check the spam/junk folder — WooCommerce default emails often get flagged without proper SMTP setup.",
+      "Re-save WooCommerce email settings if emails stopped after an update."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/configuring-woocommerce-settings/#email-settings",
+      "https://woocommerce.com/document/email-faq/"
+    ]
+  },
+  {
+    "id": "thm-001",
+    "category": "Theme / Plugin Conflict",
+    "subcategory": "General Conflict",
+    "title": "Site broken after theme or plugin update",
+    "severity": "high",
+    "common_symptoms": [
+      "white screen of death after updating",
+      "site layout completely broken after update",
+      "500 internal server error after plugin update",
+      "admin dashboard inaccessible",
+      "specific feature stopped working after update",
+      "PHP fatal error after updating"
+    ],
+    "diagnostic_steps": [
+      "1. Check if the issue started right after a specific update — match the timing.",
+      "2. Enable WordPress debug mode: add define('WP_DEBUG', true) to wp-config.php to see the actual error.",
+      "3. Try deactivating plugins via FTP/file manager: rename wp-content/plugins folder to plugins_backup.",
+      "4. Switch theme via database or FTP if the dashboard is inaccessible.",
+      "5. Check PHP version compatibility: some updates require PHP 7.4+ or 8.0+.",
+      "6. Check WooCommerce > Status > System Status for version mismatches."
+    ],
+    "common_solutions": [
+      "Roll back the recently updated plugin to its previous version using a backup or version history.",
+      "Update PHP to the version required by the updated plugin/theme.",
+      "Contact the plugin/theme developer with the specific error message from debug mode.",
+      "If a child theme is in use, check that the child theme's functions.php doesn't conflict with the parent theme's updated code.",
+      "Clear all caches (plugin cache, server cache, CDN cache) after resolving the conflict."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/how-to-test-for-conflicts/",
+      "https://wordpress.org/documentation/article/debugging-in-wordpress/"
+    ]
+  },
+  {
+    "id": "prd-001",
+    "category": "Product Management",
+    "subcategory": "Product Display",
+    "title": "Products not showing on shop page or search",
+    "severity": "high",
+    "common_symptoms": [
+      "products not appearing on shop page",
+      "shop page is empty",
+      "product search returns no results",
+      "products visible in admin but not on frontend",
+      "some products missing from category pages",
+      "out of stock products still showing"
+    ],
+    "diagnostic_steps": [
+      "1. Check product status: is the product set to 'Published' (not Draft or Private)?",
+      "2. Check product visibility: Edit product > Publish panel > Catalog visibility — should be 'Shop and search results.'",
+      "3. Verify the shop page is assigned: WooCommerce > Settings > Products > Shop page.",
+      "4. Check if 'Out of stock visibility' is hiding products: WooCommerce > Settings > Products > Inventory.",
+      "5. Flush permalinks: Settings > Permalinks > Save Changes.",
+      "6. Check if a category filter or tag filter is active on the shop page.",
+      "7. Verify products are assigned to the correct category."
+    ],
+    "common_solutions": [
+      "Reassign the shop page under WooCommerce > Settings > Products.",
+      "Set product catalog visibility to 'Shop and search results.'",
+      "Publish any products stuck in Draft status.",
+      "Rebuild the product lookup tables: WooCommerce > Status > Tools > Regenerate lookup tables."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/managing-products/",
+      "https://woocommerce.com/document/woocommerce-pages/"
+    ]
+  },
+  {
+    "id": "prd-002",
+    "category": "Product Management",
+    "subcategory": "Variable Products",
+    "title": "Product variations not showing or price not displaying",
+    "severity": "medium",
+    "common_symptoms": [
+      "variation dropdown not showing on product page",
+      "price shows as blank on variable product",
+      "some variations missing from dropdown",
+      "'this product is currently out of stock' on variable product",
+      "can't add variable product to cart"
+    ],
+    "diagnostic_steps": [
+      "1. Verify product type is set to 'Variable product' in the Product Data dropdown.",
+      "2. Check that attributes used for variations are set to 'Used for variations' checkbox.",
+      "3. Confirm variations are created: Product Data > Variations — each combination should exist.",
+      "4. Check that each variation has a price set — variations without prices won't display.",
+      "5. Verify variation stock status: each variation should be set to 'In stock' with stock quantity if managing stock.",
+      "6. Check the variation limit: WooCommerce has a default limit of 50 variations loaded via Ajax."
+    ],
+    "common_solutions": [
+      "Set a Regular Price on every variation — this is the most common cause of 'blank price.'",
+      "Regenerate product lookup tables under WooCommerce > Status > Tools.",
+      "If you have more than 50 variations, increase the Ajax threshold via a filter or split into separate products.",
+      "Re-save the product after making attribute and variation changes."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/variable-product/"
+    ]
+  },
+  {
+    "id": "crt-001",
+    "category": "Cart",
+    "subcategory": "Cart Behavior",
+    "title": "Cart not updating or losing items",
+    "severity": "medium",
+    "common_symptoms": [
+      "items disappear from cart",
+      "cart shows empty after adding products",
+      "cart quantity won't update",
+      "cart total is wrong",
+      "add to cart button does nothing",
+      "cart keeps clearing itself"
+    ],
+    "diagnostic_steps": [
+      "1. Check caching: aggressive page caching is the most common cause of cart issues — cart and checkout pages must be excluded from caching.",
+      "2. Verify cart page is assigned: WooCommerce > Settings > Advanced > Page Setup.",
+      "3. Check if the cart page contains the [woocommerce_cart] shortcode or Cart block.",
+      "4. Test in incognito mode to rule out browser cookie or session issues.",
+      "5. Check for JavaScript errors in the browser console (F12).",
+      "6. Verify PHP session handling: WooCommerce > Status should not show session-related warnings."
+    ],
+    "common_solutions": [
+      "Exclude cart, checkout, and my-account pages from all caching plugins and server-level caching.",
+      "Clear browser cookies and site cache.",
+      "Increase PHP session timeout if sessions are expiring too quickly.",
+      "Disable 'Cart Fragments' Ajax if it's causing performance issues (but note this disables the mini-cart auto-update)."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/woocommerce-pages/",
+      "https://woocommerce.com/document/configuring-caching-plugins/"
+    ]
+  },
+  {
+    "id": "perf-001",
+    "category": "Performance",
+    "subcategory": "Site Speed",
+    "title": "WooCommerce store running slowly",
+    "severity": "medium",
+    "common_symptoms": [
+      "store pages take forever to load",
+      "admin dashboard is slow",
+      "checkout is lagging",
+      "site speed test shows poor score",
+      "TTFB is high",
+      "site crashes during sales or high traffic"
+    ],
+    "diagnostic_steps": [
+      "1. Check WooCommerce > Status for server environment — PHP version, memory limit, max execution time.",
+      "2. Run a speed test (GTmetrix, PageSpeed Insights) to identify specific bottlenecks.",
+      "3. Check the number of active plugins — too many plugins (especially poorly coded ones) slow everything down.",
+      "4. Verify the hosting plan supports the store's traffic level.",
+      "5. Check database size: WooCommerce > Status > Tools — look for bloated sessions, transients, or orphaned data.",
+      "6. Check for unoptimized product images (large file sizes)."
+    ],
+    "common_solutions": [
+      "Enable object caching (Redis or Memcached) — this dramatically helps WooCommerce's database-heavy operations.",
+      "Use a CDN (Cloudflare, StackPath) for static assets.",
+      "Optimize product images with a compression plugin (ShortPixel, Imagify).",
+      "Increase PHP memory limit to at least 256MB for WooCommerce stores.",
+      "Clean up WooCommerce transients and expired sessions: WooCommerce > Status > Tools.",
+      "Consider upgrading hosting if on shared hosting with high traffic."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/optimizing-woocommerce-performance/",
+      "https://woocommerce.com/document/server-requirements/"
+    ]
+  },
+  {
+    "id": "sec-001",
+    "category": "Security / SSL",
+    "subcategory": "SSL Certificate",
+    "title": "SSL / HTTPS issues or mixed content warnings",
+    "severity": "high",
+    "common_symptoms": [
+      "browser shows 'not secure' warning",
+      "padlock icon missing",
+      "mixed content warnings in console",
+      "site works on HTTP but not HTTPS",
+      "images not loading after switching to HTTPS",
+      "redirect loop after enabling SSL"
+    ],
+    "diagnostic_steps": [
+      "1. Check if SSL certificate is installed and valid: visit https://yoursite.com and check the certificate details.",
+      "2. Verify WordPress Address and Site Address both use https:// under Settings > General.",
+      "3. Check for mixed content: open browser console (F12) and look for 'Mixed Content' warnings — these indicate resources loaded over HTTP.",
+      "4. Check .htaccess or server config for proper HTTP-to-HTTPS redirect rules.",
+      "5. If behind a reverse proxy or CDN (Cloudflare), check SSL mode settings."
+    ],
+    "common_solutions": [
+      "Update WordPress URL and Site URL to https:// in Settings > General.",
+      "Run a search-and-replace on the database to update all HTTP URLs to HTTPS (use WP-CLI or Better Search Replace plugin).",
+      "Install the Really Simple SSL plugin as a quick fix for mixed content.",
+      "If using Cloudflare, set SSL mode to 'Full (Strict)' and ensure the origin certificate is valid.",
+      "Clear all caches after making SSL changes."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/ssl-and-https/"
+    ]
+  },
+  {
+    "id": "api-001",
+    "category": "REST API / Integration",
+    "subcategory": "WooCommerce REST API",
+    "title": "REST API authentication or connection failures",
+    "severity": "medium",
+    "common_symptoms": [
+      "API returns 401 unauthorized",
+      "third-party integration can't connect to WooCommerce",
+      "API returns 'consumer key is invalid'",
+      "webhook not firing or delivering",
+      "mobile app can't sync with store"
+    ],
+    "diagnostic_steps": [
+      "1. Verify API keys: WooCommerce > Settings > Advanced > REST API — check the consumer key and secret.",
+      "2. Check API key permissions: Read, Write, or Read/Write — ensure they match what the integration needs.",
+      "3. Verify permalinks are set to anything other than 'Plain' — the REST API requires pretty permalinks.",
+      "4. Check if a security plugin is blocking API requests (Wordfence, Sucuri, iThemes Security).",
+      "5. For webhooks: check WooCommerce > Settings > Advanced > Webhooks — verify status is 'Active' and delivery URL is correct.",
+      "6. Test with a simple API call: GET https://yoursite.com/wp-json/wc/v3/products"
+    ],
+    "common_solutions": [
+      "Regenerate API keys if the current ones are compromised or not working.",
+      "Switch permalinks from 'Plain' to 'Post name' and re-save.",
+      "Whitelist the WooCommerce REST API endpoints in security plugin settings.",
+      "For webhook failures: check the delivery URL is publicly accessible (not behind authentication or localhost)."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/woocommerce-rest-api/",
+      "https://developer.woocommerce.com/docs/getting-started/"
+    ]
+  },
+  {
+    "id": "acct-001",
+    "category": "Account / Login",
+    "subcategory": "Customer Account",
+    "title": "Customer cannot log in, register, or access account",
+    "severity": "medium",
+    "common_symptoms": [
+      "customer can't log in to their account",
+      "registration form not showing",
+      "password reset email not arriving",
+      "my account page shows 404",
+      "customer logged out after placing order",
+      "guest checkout not working"
+    ],
+    "diagnostic_steps": [
+      "1. Check My Account page assignment: WooCommerce > Settings > Advanced > Page Setup.",
+      "2. Verify registration is enabled: WooCommerce > Settings > Accounts & Privacy — check 'Allow customers to create an account.'",
+      "3. For password reset: check email delivery (same as email notification issues — likely needs SMTP plugin).",
+      "4. Check if a security plugin is blocking login attempts (rate limiting, CAPTCHA, or IP blocking).",
+      "5. Verify guest checkout settings: WooCommerce > Settings > Accounts & Privacy."
+    ],
+    "common_solutions": [
+      "Enable customer registration under WooCommerce > Settings > Accounts & Privacy.",
+      "Reassign the My Account page if it's returning 404.",
+      "Install SMTP plugin to ensure password reset emails are delivered.",
+      "Check security plugin settings if customers report being locked out.",
+      "Clear cookies or test in incognito to resolve persistent login issues."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/configuring-woocommerce-settings/#accounts-privacy"
+    ]
+  },
+  {
+    "id": "tax-001",
+    "category": "Tax Configuration",
+    "subcategory": "Tax Rates",
+    "title": "Tax calculated incorrectly or not showing",
+    "severity": "medium",
+    "common_symptoms": [
+      "tax not being added to orders",
+      "tax rate is wrong for my state/country",
+      "tax showing on products that should be tax-exempt",
+      "prices including/excluding tax display is confusing",
+      "tax not applying to shipping"
+    ],
+    "diagnostic_steps": [
+      "1. Check if taxes are enabled: WooCommerce > Settings > General > Enable tax rates and calculations.",
+      "2. Verify tax settings: WooCommerce > Settings > Tax — check tax based on (shipping address, billing address, or shop base).",
+      "3. Check Standard Rates tab: confirm tax rates are entered for the correct country/state/postcode.",
+      "4. Verify price display settings: 'Prices entered with/without tax' and 'Display prices in shop/cart' settings.",
+      "5. Check if specific products or shipping classes have tax class overrides."
+    ],
+    "common_solutions": [
+      "Enter the correct tax rates under WooCommerce > Settings > Tax > Standard rates.",
+      "Use a tax automation service (WooCommerce Tax, TaxJar, Avalara) for automatic rate calculation.",
+      "Set 'Prices entered with tax' consistently — mixing causes display confusion.",
+      "Apply Reduced Rate or Zero Rate tax classes to exempt products.",
+      "Enable 'Calculate tax based on: Customer shipping address' for US-based stores."
+    ],
+    "doc_links": [
+      "https://woocommerce.com/document/setting-up-taxes-in-woocommerce/"
+    ]
+  }
+]

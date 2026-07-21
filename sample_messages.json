@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "message": "Hi, I just set up Stripe on my WooCommerce store and customers keep getting an error when they try to pay. I've tried everything and I'm losing sales every day. The error just says something about the payment not going through. Please help, this is my livelihood!",
+    "expected_category": "Payment Gateway",
+    "expected_severity": "critical"
+  },
+  {
+    "id": 2,
+    "message": "My shop page is completely empty. I added 15 products yesterday and they all show up in the WordPress admin, but when I go to the actual shop page on my site there's nothing there. What am I doing wrong?",
+    "expected_category": "Product Management",
+    "expected_severity": "high"
+  },
+  {
+    "id": 3,
+    "message": "None of my customers are receiving order confirmation emails. I've had three people message me today asking if their order went through because they never got a confirmation. This has been happening for about a week now.",
+    "expected_category": "Email Notifications",
+    "expected_severity": "high"
+  },
+  {
+    "id": 4,
+    "message": "After updating my theme yesterday, my entire site is showing a white screen. I can't even get into the admin dashboard. I have a sale starting tomorrow and I'm panicking. How do I fix this without losing everything?",
+    "expected_category": "Theme / Plugin Conflict",
+    "expected_severity": "high"
+  },
+  {
+    "id": 5,
+    "message": "Customers in the UK are telling me they can't see any shipping options at checkout. It works fine for US customers but UK just says 'no shipping options available.' I thought I set up international shipping but I guess I'm missing something?",
+    "expected_category": "Shipping",
+    "expected_severity": "high"
+  },
+  {
+    "id": 6,
+    "message": "I have a variable product (a t-shirt in different sizes and colors) but the dropdown isn't showing on the product page. Customers can't select a size or color so they can't buy it. The product is published and I added all the variations.",
+    "expected_category": "Product Management",
+    "expected_severity": "medium"
+  },
+  {
+    "id": 7,
+    "message": "My coupon code SUMMER20 is supposed to give 20% off but customers are saying it shows 'this coupon is invalid.' I just created it today so it shouldn't be expired. What's going on?",
+    "expected_category": "Checkout",
+    "expected_severity": "medium"
+  },
+  {
+    "id": 8,
+    "message": "My site is soooo slow. Product pages take like 8-10 seconds to load and I know I'm losing customers because of it. I'm on shared hosting with about 200 products. The hosting company says everything is fine on their end.",
+    "expected_category": "Performance",
+    "expected_severity": "medium"
+  },
+  {
+    "id": 9,
+    "message": "I keep getting a 'not secure' warning in the browser bar on my checkout page even though I installed an SSL certificate last month. Customers are scared to enter their credit card info. How do I fix the security warning?",
+    "expected_category": "Security / SSL",
+    "expected_severity": "high"
+  },
+  {
+    "id": 10,
+    "message": "I'm trying to connect my inventory management app to WooCommerce through the API but it keeps saying 'consumer key is invalid.' I generated the API keys in WooCommerce settings and copy-pasted them. The app developer says the problem is on my end.",
+    "expected_category": "REST API / Integration",
+    "expected_severity": "medium"
+  }
+]
